@@ -84,7 +84,7 @@ export function Navigation() {
       {/* 1. STATIC HERO NAVBAR (Natural document flow)                */}
       {/* ============================================================ */}
       <header className="relative z-40 w-full border-b border-white/[0.06] bg-transparent">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:py-4.5 lg:px-8">
           <Link
             className="inline-flex items-center transition hover:opacity-95"
             href="/"

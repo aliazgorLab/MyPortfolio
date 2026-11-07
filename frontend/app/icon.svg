@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14151B"/>
+      <stop offset="100%" stop-color="#08090B"/>
+    </linearGradient>
+    <linearGradient id="sig-stroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F5F3F0"/>
+    </linearGradient>
+  </defs>
+  <!-- Dark Rounded Container for high contrast in all tabs (light & dark) -->
+  <rect width="64" height="64" rx="14" fill="url(#bg)" stroke="#303138" stroke-width="1.5"/>
+  
+  <g transform="translate(1, 9) scale(0.53)">
+    <!-- Capital A -->
+    <path d="M 12 39 C 14 34, 18 20, 26 12 C 30 7.5, 34 7.5, 37 11 C 41 16, 44 28, 48 40" stroke="url(#sig-stroke)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    
+    <!-- Crossbar loop into z -->
+    <path d="M 20 28 C 26 23, 34 23, 42 27 C 47 29.5, 51 25, 55 19" stroke="url(#sig-stroke)" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    
+    <!-- Lowercase z -->
+    <path d="M 55 19 C 62 18, 70 18, 76 19.5 C 70 26, 62 33, 56 38 C 64 37, 74 36, 82 35 C 85 34.5, 87 33, 88 31" stroke="url(#sig-stroke)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    
+    <!-- Cinematic Orange Dot -->
+    <circle cx="96" cy="34" r="5" fill="#F46A45"/>
+    
+    <!-- Underline Flourish -->
+    <path d="M 14 46 C 36 44, 68 45, 96 42" stroke="#F46A45" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>

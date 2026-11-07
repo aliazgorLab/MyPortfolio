@@ -163,7 +163,7 @@ export default function Hero() {
       {/* Centered warm rim-light glow positioned right behind the portrait */}
       <div
         ref={glowRef}
-        className="absolute top-[16%] lg:top-[14%] left-1/2 -translate-x-1/2 w-[380px] h-[380px] sm:w-[500px] sm:h-[500px] lg:w-[650px] lg:h-[650px] rounded-full pointer-events-none -z-10 blur-[120px] opacity-45 will-change-transform"
+        className="absolute top-[8%] lg:top-[6%] left-1/2 -translate-x-1/2 w-[380px] h-[380px] sm:w-[500px] sm:h-[500px] lg:w-[650px] lg:h-[650px] rounded-full pointer-events-none -z-10 blur-[120px] opacity-45 will-change-transform"
         style={{
           background:
             "radial-gradient(circle, rgba(244,106,69,0.35) 0%, rgba(212,78,40,0.18) 42%, rgba(118,35,22,0.08) 65%, transparent 80%)",
@@ -203,7 +203,7 @@ export default function Hero() {
       {/* Centered across the middle background, framing behind the portrait silhouette */}
       <div
         ref={textBgRef}
-        className="absolute inset-x-0 top-[6%] sm:top-[7%] lg:top-[8%] pointer-events-none z-10 w-full overflow-hidden flex justify-center items-center will-change-transform"
+        className="absolute inset-x-0 top-[1.5%] sm:top-[2%] lg:top-[2.2%] pointer-events-none z-10 w-full overflow-hidden flex justify-center items-center will-change-transform"
       >
         <div
           role="text"
@@ -240,12 +240,12 @@ export default function Hero() {
       </div>
 
       {/* ── LAYER 2 & 3: CENTERED PORTRAIT EDITORIAL COMPOSITION ── */}
-      <div className="relative z-20 flex-1 max-w-[1480px] mx-auto w-full px-6 md:px-12 flex flex-col lg:flex-row items-center lg:items-end justify-between pb-2 lg:pb-0">
+      <div className="relative z-20 flex-1 max-w-[1480px] mx-auto w-full px-6 md:px-12 flex flex-col lg:flex-row items-center lg:items-center justify-between pt-1 pb-3 lg:pt-0 lg:pb-5">
 
         {/* === LEFT COLUMN: EDITORIAL IDENTITY & POSITIONING === */}
         <div
           ref={leftColRef}
-          className={`w-full lg:w-[320px] xl:w-[380px] flex flex-col gap-3.5 lg:gap-4 xl:gap-5 z-30 pt-3 lg:pt-0 lg:pb-8 xl:pb-10 text-left transition-all duration-700 ease-out delay-200 ${
+          className={`w-full lg:w-[320px] xl:w-[380px] flex flex-col gap-3.5 lg:gap-4 xl:gap-5 z-30 pt-2 lg:pt-0 text-left transition-all duration-700 ease-out delay-200 ${
             revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
@@ -314,7 +314,7 @@ export default function Hero() {
         {/* === CENTER COLUMN: ICONIC COMMANDING PORTRAIT (LAYER 4) === */}
         <div
           ref={portraitRef}
-          className={`relative z-20 w-full max-w-[340px] sm:max-w-[400px] md:max-w-[440px] lg:max-w-[500px] xl:max-w-[580px] flex justify-center self-center lg:self-end mt-1 lg:mt-0 will-change-transform transition-all duration-1000 ease-out delay-150 ${
+          className={`relative z-20 w-full max-w-[340px] sm:max-w-[400px] md:max-w-[440px] lg:max-w-[500px] xl:max-w-[580px] flex justify-center self-center lg:self-center mt-1 lg:mt-0 will-change-transform transition-all duration-1000 ease-out delay-150 ${
             revealed ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-8 scale-[0.98]"
           }`}
         >
@@ -335,7 +335,7 @@ export default function Hero() {
               height={1320}
               priority
               quality={90}
-              className="w-auto h-auto max-h-[46vh] sm:max-h-[52vh] md:max-h-[58vh] lg:max-h-[64vh] xl:max-h-[72vh] object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.92)]"
+              className="w-auto h-auto max-h-[48vh] sm:max-h-[54vh] md:max-h-[60vh] lg:max-h-[66vh] xl:max-h-[74vh] object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.92)]"
             />
           </div>
         </div>
@@ -343,7 +343,7 @@ export default function Hero() {
         {/* === RIGHT COLUMN: EDITORIAL CREATIVE MATRIX === */}
         <div
           ref={rightColRef}
-          className={`w-full lg:w-[320px] xl:w-[380px] flex flex-col gap-3.5 lg:gap-4 xl:gap-5 z-30 pt-3 lg:pt-0 lg:pb-8 xl:pb-10 text-left lg:text-right lg:items-end justify-center transition-all duration-700 ease-out delay-300 ${
+          className={`w-full lg:w-[320px] xl:w-[380px] flex flex-col gap-3.5 lg:gap-4 xl:gap-5 z-30 pt-2 lg:pt-0 text-left lg:text-right lg:items-end justify-center transition-all duration-700 ease-out delay-300 ${
             revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
@@ -353,7 +353,7 @@ export default function Hero() {
           </div>
 
           {/* Core Pillars Typography */}
-          <div className="flex flex-col gap-1 lg:items-end">
+          <div className="flex flex-col gap-1.5 lg:items-end">
             <span className="font-display font-bold text-lg md:text-xl xl:text-2xl tracking-wider text-softwhite uppercase">
               CREATIVE THINKER.
             </span>
@@ -369,12 +369,6 @@ export default function Hero() {
           <p className="font-sans text-xs md:text-sm text-muted/90 leading-relaxed font-normal max-w-[320px]">
             Based in Chittagong, Bangladesh. Transforming complex problems into memorable, high-impact digital realities with artistic vision and engineering rigor.
           </p>
-
-          {/* Status Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/20 bg-white/[0.05] text-xs font-mono text-softwhite/90 shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>AVAILABLE FOR COMMISSIONS</span>
-          </div>
         </div>
       </div>
 

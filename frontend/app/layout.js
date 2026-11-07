@@ -6,7 +6,17 @@ import SmoothScroll from "@/components/layout/SmoothScroll";
 import { ProgressiveBlur } from "@/components/ui/progressive-blur";
 
 export const metadata = {
-  title: "Md Ali Azgor — Creative Developer & UI/UX Designer",
+  title: {
+    default: "Md Ali Azgor",
+    template: "%s | Md Ali Azgor",
+  },
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
+  },
   description:
     "Experimental portfolio of Md Ali Azgor. CSE student, UI/UX designer, and creative frontend engineer exploring the intersection of digital design and intelligent software.",
   keywords: [
@@ -24,7 +34,7 @@ export const metadata = {
   creator: "Md Ali Azgor",
   metadataBase: new URL("https://aliazgor.me"),
   openGraph: {
-    title: "Md Ali Azgor — Creative Developer & UI/UX Designer",
+    title: "Md Ali Azgor",
     description:
       "Future / Form — An Experimental Digital Portfolio by Md Ali Azgor. CSE student, UI/UX designer, and creative frontend engineer.",
     type: "website",
@@ -32,7 +42,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Md Ali Azgor — Creative Developer & UI/UX Designer",
+    title: "Md Ali Azgor",
     description:
       "Future / Form — An Experimental Digital Portfolio by Md Ali Azgor.",
   },
