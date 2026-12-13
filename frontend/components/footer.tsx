@@ -5,7 +5,9 @@ import Link from "next/link";
 import { ArrowUpRight, Mail, Terminal, Clock, Lock } from "lucide-react";
 import { Github, Linkedin } from "@/components/ui/Icons";
 
-export function Footer() {
+import { personalInfo } from "@/data/portfolioData";
+
+export function Footer({ info = personalInfo }) {
   const [localTime, setLocalTime] = useState<string>("");
 
   useEffect(() => {
@@ -42,16 +44,15 @@ export function Footer() {
           <div className="space-y-4 md:col-span-2">
             <div className="flex items-center gap-2">
               <span className="font-mono text-base font-bold tracking-tight text-neutral-100 uppercase sm:text-lg">
-                MD ALI AZGOR
+                {info.name}
               </span>
               <span className="rounded-full border border-neutral-800 bg-neutral-900/80 px-2 py-0.5 font-mono text-[11px] text-neutral-400">
-                CSE &middot; Dev & Design
+                {info.location}
               </span>
             </div>
 
             <p className="max-w-md text-sm leading-relaxed text-neutral-400 font-normal">
-              Computer Science & Engineering student and Software Engineer focused on 
-              high-performance web architecture, UI/UX systems, and autonomous cybersecurity simulations.
+              {info.title}
             </p>
 
             {/* Live Status Indicators */}
@@ -61,7 +62,7 @@ export function Footer() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
                 </span>
-                <span>Available for Research & Dev</span>
+                <span>{info.status}</span>
               </div>
 
               <div className="flex items-center gap-1.5 font-mono text-neutral-400">
@@ -85,8 +86,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link className="text-neutral-400 transition hover:text-white" href="#research">
-                  Research & Thesis
+                <Link className="text-neutral-400 transition hover:text-white" href="/#about">
+                  About & Education
                 </Link>
               </li>
               <li>
@@ -110,7 +111,7 @@ export function Footer() {
             <ul className="space-y-2 text-sm">
               <li>
                 <a
-                  href="https://github.com/aliazgorLab"
+                  href={info.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group inline-flex items-center gap-1.5 text-neutral-400 transition hover:text-white"
@@ -122,7 +123,7 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="https://linkedin.com/in/ali-azgor"
+                  href={info.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group inline-flex items-center gap-1.5 text-neutral-400 transition hover:text-white"
@@ -134,7 +135,7 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="mailto:ali.azgor.0810@gmail.com"
+                  href={`mailto:${info.email}`}
                   className="group inline-flex items-center gap-1.5 text-neutral-400 transition hover:text-white"
                 >
                   <Mail className="h-4 w-4" />
@@ -149,7 +150,7 @@ export function Footer() {
         {/* Bottom Colophon Bar */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-neutral-900 pt-8 sm:flex-row">
           <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-neutral-500 font-mono sm:justify-start">
-            <span>&copy; {new Date().getFullYear()} Md Ali Azgor</span>
+            <span>&copy; {new Date().getFullYear()} {info.name}</span>
             <span>&middot;</span>
             <span className="flex items-center gap-1">
               <Terminal className="h-3 w-3" />

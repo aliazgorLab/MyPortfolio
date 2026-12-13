@@ -1,5 +1,18 @@
 import { z } from "zod";
 
+const publicImage = z.string().trim().regex(/^(?:\/(?!\/)|https?:\/\/)/, "Use a public URL or a local image path");
+export const studioSchema = z.object({
+  heroImage: publicImage,
+  portrait: publicImage,
+  workflowTitle: z.string().trim().min(1),
+  workflowProject: z.string().trim(),
+  stages: z.array(z.object({
+    title: z.string().trim().min(1),
+    detail: z.string().trim().min(1),
+    image: publicImage.or(z.literal("")),
+  })),
+});
+
 export const siteSettingSchema = z.object({
   key: z.string().trim().min(2).max(100),
   value: z.any(),

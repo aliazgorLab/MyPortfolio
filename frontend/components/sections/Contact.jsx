@@ -184,7 +184,7 @@ export default function Contact({ personalInfoData = null }) {
                       LinkedIn Profile
                     </span>
                     <span className="font-mono text-xs text-muted">
-                      /in/ali-azgor
+                      {activeInfo.linkedin}
                     </span>
                   </div>
                 </div>
@@ -204,7 +204,7 @@ export default function Contact({ personalInfoData = null }) {
                       GitHub Workspaces
                     </span>
                     <span className="font-mono text-xs text-muted">
-                      @aliazgorLab
+                      {activeInfo.github}
                     </span>
                   </div>
                 </div>

@@ -609,7 +609,7 @@ BEGIN
   WHERE id = p_target_user_id;
 
   IF NOT FOUND THEN
-    RAISE EXCEPTION 'Target user % does not exist in auth.users.' USING ERRCODE = 'P0002';
+    RAISE EXCEPTION 'Target user % does not exist in auth.users.', p_target_user_id USING ERRCODE = 'P0002';
   END IF;
 
   -- 5. Reject if account is marked pending deletion
@@ -727,7 +727,7 @@ BEGIN
   FOR UPDATE;
 
   IF NOT FOUND THEN
-    RAISE EXCEPTION 'Media asset % not found.' USING ERRCODE = 'P0002';
+    RAISE EXCEPTION 'Media asset % not found.', p_media_id USING ERRCODE = 'P0002';
   END IF;
 
   IF v_media.is_pending_deletion THEN

@@ -1,0 +1,131 @@
+/* Lab Report: one A4 sheet on the desk. Mobile first; the margin gutter and the
+   horizontal Procedure open up at wider widths. */
+.section {
+  background: var(--desk);
+  color: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 5rem 16px 4rem;
+  scroll-margin-top: 0;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .27 0 0 0 0 .21 0 0 0 0 .12 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  --ink-soft: #55534f; /* 6.9:1 on the paper */
+}
+
+.sheet {
+  position: relative;
+  max-width: 900px;
+  margin-inline: auto;
+  padding: 2.25rem 1.25rem 2.75rem;
+  background: var(--grain), var(--paper);
+  color: var(--ink);
+  color-scheme: light;
+  box-shadow: 2px 2px 0 #ddd9ce, 0 1px 2px rgba(0, 0, 0, .25), 0 24px 60px -12px rgba(0, 0, 0, .6);
+}
+
+/* ---- Header ---- */
+.kicker, .fields dt, .partNo, .group dt, .stepNo, .lead {
+  font-family: var(--font-mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.kicker { margin: 0; color: var(--ink-soft); font-size: .75rem; }
+.title { margin: .6rem 0 0; font: 550 clamp(2rem, 6vw, 3.25rem)/1 var(--font-sans); letter-spacing: -.04em; }
+.fields { margin: 1.75rem 0 0; border-top: 2px solid var(--ink); }
+.fields div {
+  display: grid; gap: .25rem;
+  padding: .75rem 0 .6rem;
+  border-bottom: 1px dotted #8a8880;
+}
+.fields dt { color: var(--ink-soft); font-size: .6875rem; }
+.fields dd { margin: 0; font: 500 1rem/1.4 var(--font-sans); }
+
+/* ---- Parts ---- */
+.part { margin-top: 2.75rem; }
+.partHeading {
+  position: relative;
+  display: flex; align-items: center; gap: .6rem;
+  margin: 0 0 1rem;
+  font: 600 .8125rem/1.3 var(--font-mono); letter-spacing: .14em; text-transform: uppercase;
+}
+.partNo { color: var(--pen); }
+
+/* Red-pen strokes. dasharray 1 on a pathLength-1 path is a solid line; GSAP animates the offset. */
+.tick, .arrow { overflow: visible; flex: none; }
+.tick path, .arrow path {
+  fill: none; stroke: var(--pen); stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 0;
+}
+.tick { width: 1.9rem; height: 1.5rem; margin-top: -.35rem; }
+.tick path { stroke-width: 3.2; }
+.arrow path { stroke-width: 2.2; }
+
+.prose { margin: 0 0 .9rem; max-width: 62ch; font-size: 1rem; line-height: 1.65; }
+.prose:last-child { margin-bottom: 0; }
+
+/* Apparatus */
+.apparatus { margin: 0; display: grid; gap: 1.1rem; }
+.group dt { margin-bottom: .5rem; color: var(--ink-soft); font-size: .6875rem; }
+.group dd { position: relative; margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+.chips li {
+  padding: .3rem .65rem;
+  border: 1px solid rgba(17, 17, 17, .55);
+  border-radius: 999px;
+  font: 400 .75rem/1.3 var(--font-mono);
+}
+.chips li.target { border-color: var(--pen); box-shadow: inset 0 0 0 .5px var(--pen); }
+
+/* Caveat margin note. Mobile: above the chips with the arrow pointing down at the first chip. */
+.note {
+  display: block;
+  width: max-content;
+  margin: 0 0 .35rem .25rem;
+  color: var(--pen);
+  font: 500 1.35rem/1 var(--font-caveat), cursive;
+  rotate: -3deg;
+}
+.note br { display: none; }
+.noteArrow { display: inline-block; rotate: 90deg; }
+
+/* Procedure: stacked steps, arrows pointing down between them. */
+.lead { margin: 0 0 1rem; color: var(--ink-soft); font-size: .6875rem; }
+.steps { display: grid; gap: 2.5rem; margin: 0; padding: 0; list-style: none; }
+.step { position: relative; display: grid; align-content: start; gap: .2rem; }
+.stepNo { color: var(--pen); font-size: .6875rem; }
+.stepName { font: 600 1.0625rem/1.25 var(--font-sans); letter-spacing: -.01em; }
+.stepText { color: var(--ink-soft); font-size: .875rem; line-height: 1.5; }
+.step .arrow {
+  position: absolute; left: -.35rem; bottom: -1.95rem;
+  width: 2.2rem; height: 1.1rem;
+  rotate: 90deg; transform-origin: 1.1rem 50%;
+}
+
+/* Conclusion */
+.principles { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.principles li { display: grid; align-content: start; gap: .2rem; padding-bottom: 1rem; border-bottom: 1px dotted #8a8880; }
+.principles li:last-child { border-bottom: 0; padding-bottom: 0; }
+.principles strong { font: 600 1.0625rem/1.25 var(--font-sans); }
+.principles li > span:last-child { color: var(--ink-soft); font-size: .9375rem; line-height: 1.5; }
+
+/* ---- Tablet+: A4 proportions and a teacher's margin gutter for ticks and notes ---- */
+@media (min-width: 768px) {
+  .section { padding: 7rem 2rem 6rem; }
+  .sheet { aspect-ratio: 1 / 1.4142; padding: 4.5rem 3.5rem 4rem 8.5rem; }
+  .fields div { grid-template-columns: 9rem 1fr; align-items: baseline; }
+  .tick { position: absolute; left: -3.4rem; top: -.45rem; width: 2.4rem; height: 1.9rem; margin: 0; }
+  .note {
+    position: absolute; right: 100%; top: -1.15rem;
+    width: 7.25rem; margin: 0 .55rem 0 0;
+    text-align: right;
+  }
+  .note br { display: inline; }
+  .noteArrow { rotate: 0deg; }
+  .principles { grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
+  .principles li { padding: 0; border: 0; }
+}
+
+/* ---- Desktop: Procedure runs left to right with arrows pointing right ---- */
+@media (min-width: 1024px) {
+  .steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2.1rem; }
+  .step .arrow { left: auto; right: -2rem; bottom: auto; top: 1.15rem; width: 1.9rem; height: .95rem; rotate: 0deg; }
+  .stepText { font-size: .8125rem; }
+}

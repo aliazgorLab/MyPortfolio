@@ -1,0 +1,140 @@
+/* Lab Index: the Lab Report sheet (shared via composes) holding a ruled, expandable index table.
+   Mobile first: rows are stacked cards; from 768px they become a 5-column ruled table. */
+.section { composes: section from "../lab-report/labReport.module.css"; }
+.sheet { composes: sheet from "../lab-report/labReport.module.css"; }
+.kicker { composes: kicker from "../lab-report/labReport.module.css"; }
+.title { composes: title from "../lab-report/labReport.module.css"; }
+.fields { composes: fields from "../lab-report/labReport.module.css"; }
+
+.table { margin-top: 2.5rem; }
+.table .columns { display: none; }
+.rows { margin: 0; padding: 0; list-style: none; display: grid; gap: .75rem; }
+
+/* ---- Mobile card ---- */
+.row { border: 1px solid rgba(17, 17, 17, .28); background: rgba(255, 255, 255, .18); }
+.rowHeading { margin: 0; font: inherit; }
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    "no     period  remarks"
+    "role   role    role"
+    "org    org     org";
+  gap: .3rem .75rem;
+  align-items: center;
+  width: 100%;
+  padding: .9rem 1rem 1rem;
+  text-align: left;
+  color: inherit;
+}
+.rowButton { cursor: pointer; background: none; border: 0; font: inherit; padding-right: 2.6rem; }
+.rowButton:hover .role { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.rowButton:focus-visible { outline: 2px solid var(--pen); outline-offset: -2px; }
+
+.no { grid-area: no; color: var(--pen); font: 500 .75rem/1.3 var(--font-mono); }
+.period { grid-area: period; font: 400 .6875rem/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+.role { grid-area: role; font: 600 1.0625rem/1.3 var(--font-sans); color: var(--ink); }
+.org { grid-area: org; font-size: .875rem; line-height: 1.4; color: var(--ink-soft); }
+.remarks { grid-area: remarks; display: flex; justify-content: flex-end; align-items: center; min-height: 1.75rem; }
+.cellLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.chevron {
+  position: absolute; right: .9rem; bottom: 1rem;
+  font: 400 1.25rem/1 var(--font-mono); color: var(--ink-soft);
+  transition: rotate .3s ease;
+}
+.open .chevron { rotate: 45deg; color: var(--pen); }
+
+/* Remarks: red-pen tick and rubber stamp */
+.tick { width: 1.9rem; height: 1.5rem; overflow: visible; }
+.tick path {
+  fill: none; stroke: var(--pen); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 0;
+}
+.stamp {
+  display: inline-block;
+  padding: .2rem .45rem .15rem;
+  border: 2px solid var(--pen);
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(229, 50, 45, .35);
+  color: var(--pen);
+  font: 700 .625rem/1.2 var(--font-mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  rotate: -7deg;
+  opacity: .9;
+  mix-blend-mode: multiply;
+}
+
+/* Expanding panel: 0fr → 1fr animates to natural height without measuring. */
+.panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .38s cubic-bezier(.2, .7, .2, 1); }
+.open .panel { grid-template-rows: 1fr; }
+.panelInner { overflow: hidden; min-height: 0; }
+.panelBody { margin: 0 1rem; padding: .9rem 0 1.1rem; border-top: 1px dotted #8a8880; }
+.description { margin: 0; max-width: 62ch; font-size: .9375rem; line-height: 1.6; }
+.points { margin: .6rem 0 0; padding-left: 1.1rem; display: grid; gap: .3rem; color: var(--ink-soft); font-size: .875rem; line-height: 1.55; }
+.points li::marker { color: var(--pen); }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .85rem 0 0; padding: 0; list-style: none; }
+.chips li { padding: .3rem .65rem; border: 1px solid rgba(17, 17, 17, .55); border-radius: 999px; font: 400 .75rem/1.3 var(--font-mono); }
+
+.subhead {
+  margin: 2rem 0 .75rem;
+  color: var(--ink-soft);
+  font: 400 .6875rem/1.3 var(--font-mono); letter-spacing: .14em; text-transform: uppercase;
+}
+
+/* Checked by: ________ with the red signature sitting on the line */
+.checked {
+  display: flex; justify-content: flex-end; align-items: flex-end; gap: .6rem;
+  margin-top: 3rem;
+  color: var(--ink-soft);
+  font: 400 .75rem/1 var(--font-mono); letter-spacing: .08em;
+}
+.signLine {
+  display: inline-block; min-width: 11rem; max-width: 100%; min-height: 1.6rem;
+  padding: 0 .6rem;
+  border-bottom: 1.5px dotted var(--ink);
+}
+.signature {
+  display: inline-block;
+  translate: 0 .3rem;
+  color: var(--pen);
+  font: 600 1.9rem/1 var(--font-caveat), cursive;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+  rotate: -4deg;
+}
+
+/* ---- Tablet+: ruled 5-column table ---- */
+@media (min-width: 768px) {
+  /* No A4 ratio here: the sheet ends after its content. */
+  .section .sheet { aspect-ratio: auto; padding: 4.5rem 3.5rem 4rem; }
+  .table { border-top: 2px solid var(--ink); }
+  .rows { gap: 0; }
+  .grid {
+    grid-template-columns: 2.5rem 9.5rem minmax(0, 1.35fr) minmax(0, 1fr) 6rem;
+    grid-template-areas: "no period role org remarks";
+    gap: 1rem;
+    padding: .85rem .25rem;
+  }
+  .table .columns {
+    display: grid;
+    padding: .7rem 2.25rem .6rem .25rem;
+    border-bottom: 1px solid var(--ink);
+    color: var(--ink-soft);
+    font: 400 .625rem/1.3 var(--font-mono); letter-spacing: .14em; text-transform: uppercase;
+  }
+  .columns span:last-child { text-align: right; }
+  .row { border: 0; border-bottom: 1px solid rgba(17, 17, 17, .22); background: none; }
+  .row.open { background: rgba(17, 17, 17, .035); }
+  .rowButton { padding-right: 2.25rem; }
+  .role { font-size: 1rem; }
+  .chevron { right: .4rem; bottom: auto; top: 50%; translate: 0 -50%; }
+  .panelBody { margin: 0 2.25rem 0 3.5rem; }
+  .educationRow { border-top: 1px solid var(--ink); padding-right: 2.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel, .chevron { transition: none; }
+}
