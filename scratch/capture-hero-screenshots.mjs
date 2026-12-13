@@ -3,7 +3,7 @@ import http from 'http';
 import fs from 'fs';
 import path from 'path';
 
-const PORT = 3008;
+const PORT = 3010;
 const BRAIN_DIR = 'C:\\Users\\ASUS\\.gemini\\antigravity\\brain\\81a00a38-716c-4736-a1aa-cdd8f385c342';
 const EDGE_PATH = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
 
@@ -46,6 +46,23 @@ function captureScreenshot(url, outputPath, width, height) {
   });
 }
 
+async function verifyTitleAndFavicon() {
+  return new Promise((resolve, reject) => {
+    http.get(`http://localhost:${PORT}`, (res) => {
+      let data = '';
+      res.on('data', chunk => data += chunk);
+      res.on('end', () => {
+        const titleMatch = data.match(/<title>([^<]*)<\/title>/i);
+        const iconMatch = data.match(/<link[^>]*rel=["'](?:icon|shortcut icon)["'][^>]*>/gi);
+        console.log('--- HTML Head Verification ---');
+        console.log('Rendered <title>:', titleMatch ? titleMatch[1] : 'NOT FOUND');
+        console.log('Rendered icon links:', iconMatch);
+        resolve();
+      });
+    }).on('error', reject);
+  });
+}
+
 async function run() {
   console.log(`Starting Next.js production server on port ${PORT}...`);
   const server = spawn('cmd.exe', ['/c', `npx next start -p ${PORT}`], {
@@ -55,29 +72,27 @@ async function run() {
 
   try {
     await waitForServer(PORT);
-    console.log(`Server ready on port ${PORT}. Capturing screenshots...`);
+    console.log(`Server ready on port ${PORT}.`);
 
-    // 1. Desktop 1920x1080
-    const out1920 = path.join(BRAIN_DIR, 'hero-centered-1920x1080.png');
-    await captureScreenshot(`http://localhost:${PORT}/`, out1920, 1920, 1080);
-    console.log(`Captured: ${out1920} (${fs.statSync(out1920).size} bytes)`);
+    // Verify title and favicon link in SSR HTML
+    await verifyTitleAndFavicon();
 
-    // 2. Desktop 1440x900
-    const out1440 = path.join(BRAIN_DIR, 'hero-centered-1440x900.png');
-    await captureScreenshot(`http://localhost:${PORT}/`, out1440, 1440, 900);
-    console.log(`Captured: ${out1440} (${fs.statSync(out1440).size} bytes)`);
+    const viewports = [
+      { name: 'hero-1920x1080', w: 1920, h: 1080 },
+      { name: 'hero-1440x900', w: 1440, h: 900 },
+      { name: 'hero-1366x768', w: 1366, h: 768 },
+      { name: 'hero-1024x768', w: 1024, h: 768 },
+      { name: 'hero-390x844', w: 390, h: 844 },
+      { name: 'hero-375x812', w: 375, h: 812 },
+    ];
 
-    // 3. Laptop 1366x768
-    const out1366 = path.join(BRAIN_DIR, 'hero-centered-1366x768.png');
-    await captureScreenshot(`http://localhost:${PORT}/`, out1366, 1366, 768);
-    console.log(`Captured: ${out1366} (${fs.statSync(out1366).size} bytes)`);
+    for (const vp of viewports) {
+      const outPath = path.join(BRAIN_DIR, `${vp.name}.png`);
+      await captureScreenshot(`http://localhost:${PORT}/`, outPath, vp.w, vp.h);
+      console.log(`Captured: ${vp.name}.png (${fs.statSync(outPath).size} bytes)`);
+    }
 
-    // 4. Mobile 390x844
-    const out390 = path.join(BRAIN_DIR, 'hero-centered-390x844.png');
-    await captureScreenshot(`http://localhost:${PORT}/`, out390, 390, 844);
-    console.log(`Captured: ${out390} (${fs.statSync(out390).size} bytes)`);
-
-    console.log('All hero screenshots captured successfully with virtual time budget!');
+    console.log('All requested viewport screenshots captured successfully!');
   } finally {
     console.log('Stopping server...');
     spawn('taskkill', ['/F', '/T', '/PID', server.pid.toString()]);

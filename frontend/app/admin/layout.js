@@ -17,6 +17,9 @@ import {
   LogOut,
   Shield,
   Globe,
+  FileText,
+  UserRound,
+  Inbox,
 } from "lucide-react";
 
 export const metadata = {
@@ -29,6 +32,9 @@ export const metadata = {
 
 const NAV_ITEMS = [
   { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
+  { label: "Submissions", href: "/admin/submissions", icon: FileText },
+  { label: "Profile", href: "/admin/profile", icon: UserRound },
+  { label: "Messages", href: "/admin/messages", icon: Inbox },
   { label: "Projects & Works", href: "/admin/projects", icon: FolderGit2 },
   { label: "Universe & Categories", href: "/admin/categories", icon: Globe },
   { label: "Artworks", href: "/admin/artworks", icon: Palette },

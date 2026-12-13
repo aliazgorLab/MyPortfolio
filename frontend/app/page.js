@@ -1,34 +1,12 @@
-"use client";
+import Home from "@/components/home/Home";
+import { getLabIndex, getLabReport, getProfile, getSubmissions } from "@/lib/services/submissions";
 
-import { useState } from "react";
-import Preloader from "@/components/layout/Preloader";
-import Hero from "@/components/sections/Hero";
-import TechStackMarquee from "@/components/ui/tech-stack-marquee";
-import Statement from "@/components/sections/Statement";
-import CreativeUniverseSection from "@/components/sections/CreativeUniverseSection";
-import About from "@/components/sections/About";
-import Experience from "@/components/sections/Experience";
-import ProjectProcess from "@/components/sections/project-process";
-import Capabilities from "@/components/sections/Capabilities";
-import Philosophy from "@/components/sections/Philosophy";
-import Contact from "@/components/sections/Contact";
+// ISR: rebuilt at most hourly, and immediately when the admin saves (revalidatePath("/")).
+export const revalidate = 3600;
 
-export default function Home() {
-  const [loaded, setLoaded] = useState(false);
-
-  return (
-    <main className="relative w-full overflow-hidden">
-      <Preloader onComplete={() => setLoaded(true)} />
-      <Hero />
-      <TechStackMarquee />
-      <Statement />
-      <CreativeUniverseSection />
-      <About />
-      <Experience />
-      <ProjectProcess />
-      <Capabilities />
-      <Philosophy />
-      <Contact />
-    </main>
-  );
+export default async function Page() {
+  const [submissions, profile, labReport, labIndex] = await Promise.all([
+    getSubmissions(), getProfile(), getLabReport(), getLabIndex(),
+  ]);
+  return <Home submissions={submissions} profile={profile} labReport={labReport} labIndex={labIndex} />;
 }

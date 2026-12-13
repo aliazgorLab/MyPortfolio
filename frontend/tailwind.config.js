@@ -9,6 +9,11 @@ export default {
   theme: {
     extend: {
       colors: {
+        desk: 'var(--desk)',
+        paper: 'var(--paper)',
+        ink: 'var(--ink)',
+        pen: 'var(--pen)',
+        line: 'var(--line)',
         background: '#08090B',
         obsidian: '#08090B',
         charcoal: '#111216',
@@ -16,7 +21,7 @@ export default {
         mist: '#DAD9D6',
         softwhite: '#F5F3F0',
         coolgray: '#B1B1BA',
-        muted: '#85858F',
+        muted: 'var(--muted)',
         border: {
           DEFAULT: '#303138',
           subtle: '#303138',
@@ -49,6 +54,7 @@ export default {
           glow: 'rgba(244, 106, 69, 0.25)',
         },
         surface: {
+          DEFAULT: 'var(--surface)',
           50: '#111216',
           100: '#18191E',
           200: '#222329',
@@ -60,6 +66,7 @@ export default {
         },
       },
       fontFamily: {
+        handwriting: ['var(--font-caveat)', 'cursive'],
         display: ['var(--font-display)', 'Space Grotesk', 'sans-serif'],
         monument: ['var(--font-monument)', 'Anton', 'Space Grotesk', 'sans-serif'],
         sans: ['var(--font-sans)', 'Inter', 'sans-serif'],

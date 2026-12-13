@@ -1,0 +1,132 @@
+/* Submit: a half-A4 slip on the desk, a dark submission box under it, direct contact beside it. */
+.section { composes: section from "../lab-report/labReport.module.css"; }
+
+.layout {
+  max-width: 1100px; margin-inline: auto;
+  display: grid; gap: 3rem;
+}
+.desk { display: grid; justify-items: center; }
+
+/* ---- The slip ---- */
+.slipWrap { position: relative; z-index: 1; width: 100%; max-width: 640px; margin-bottom: 2.25rem; }
+.slip {
+  position: relative;
+  aspect-ratio: 1.4142 / 1; /* half A4, landscape; grows if the content needs more room */
+  padding: 1.75rem 1.25rem 1.5rem;
+  background: var(--grain), var(--paper);
+  color: var(--ink);
+  color-scheme: light;
+  box-shadow: 2px 2px 0 #ddd9ce, 0 1px 2px rgba(0, 0, 0, .25), 0 24px 60px -12px rgba(0, 0, 0, .6);
+  --fold: 0;
+}
+/* Crease shading while it folds. */
+.slip::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, .28));
+  opacity: var(--fold);
+}
+
+.kicker { margin: 0; color: var(--ink-soft); font: 400 .75rem/1.5 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
+.title { margin: .5rem 0 1.25rem; font: 550 clamp(1.75rem, 5vw, 2.5rem)/1.05 var(--font-sans); letter-spacing: -.04em; }
+
+.field { display: grid; gap: .15rem; padding-top: .7rem; }
+.label { color: var(--ink-soft); font: 400 .6875rem/1.3 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
+.control { min-width: 0; }
+.input {
+  display: block; width: 100%;
+  padding: .35rem .1rem .3rem;
+  border: 0; border-bottom: 1.5px dotted #6f6d67; border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--font-sans); /* 16px: no iOS zoom on focus */
+}
+.input:focus { outline: none; }
+.input:focus-visible { outline: 2px solid var(--pen); outline-offset: 3px; border-bottom-style: solid; border-bottom-color: var(--ink); }
+.select {
+  appearance: none; cursor: pointer; padding-right: 1.5rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23111' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right .3rem center;
+}
+.select:invalid, .select option[value=""] { color: var(--ink-soft); }
+/* Ruled writing lines under the message. */
+.textarea {
+  resize: vertical; min-height: 7.5rem;
+  border-bottom: 0;
+  line-height: 1.5rem;
+  padding-top: 0;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 calc(1.5rem - 1.5px), #8a8880 calc(1.5rem - 1.5px) 1.5rem);
+  background-attachment: local;
+}
+.invalid .input { border-bottom-color: var(--pen); }
+.error, .formError { margin: .3rem 0 0; color: var(--pen); font: 500 .8125rem/1.4 var(--font-sans); }
+.formError { margin-top: 1rem; }
+
+.honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+.button {
+  display: inline-flex; align-items: center; gap: .5rem;
+  min-height: 2.875rem; margin-top: 1.4rem; padding: .7rem 1.25rem;
+  border: 0; border-radius: 2px;
+  background: var(--ink); color: var(--paper);
+  font: 500 .875rem/1 var(--font-mono); letter-spacing: .04em;
+  cursor: pointer;
+  transition: background-color .2s ease;
+}
+.button:hover:not(:disabled) { background: var(--pen); }
+.button:focus-visible { outline: 2px solid var(--pen); outline-offset: 3px; }
+.button:disabled { opacity: .6; cursor: progress; }
+
+/* ---- Submission box: stacked above the slip so the slip vanishes into it ---- */
+.box {
+  position: relative; z-index: 2;
+  width: min(100%, 22rem); height: 9rem;
+  display: grid; place-items: end center;
+  padding-bottom: 1.1rem;
+  background: linear-gradient(#1b1b1e, #121214);
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 4px;
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+.slot {
+  position: absolute; top: .9rem; left: 50%; translate: -50% 0;
+  width: 72%; height: .55rem;
+  border-radius: 999px;
+  background: #000;
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, .9), 0 1px 0 rgba(255, 255, 255, .08);
+}
+.boxLabel { margin: 0; color: var(--muted); font: 400 .6875rem/1 var(--font-mono); letter-spacing: .18em; text-transform: uppercase; }
+.stamp {
+  position: absolute; top: 2.6rem; left: 50%;
+  translate: -50% 0; rotate: -8deg;
+  padding: .3rem .7rem .25rem;
+  border: 2.5px solid var(--pen); border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(229, 50, 45, .45);
+  color: var(--pen);
+  font: 700 1.05rem/1.1 var(--font-mono); letter-spacing: .2em; text-transform: uppercase;
+  opacity: 0; visibility: hidden;
+}
+.receipt {
+  min-height: 1.5rem; margin: 1.1rem 0 0;
+  color: var(--paper);
+  font: 500 1.35rem/1.3 var(--font-caveat), cursive;
+  text-align: center;
+  opacity: 0; visibility: hidden;
+}
+.receipt:focus { outline: none; }
+
+/* ---- Direct contact (plain text + links on the desk) ---- */
+.directTitle { margin: 0 0 1rem; color: var(--muted); font: 400 .75rem/1.5 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
+.directList { margin: 0; display: grid; gap: 1rem; }
+.directList dt { color: var(--muted); font: 400 .6875rem/1.3 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
+.directList dd { margin: .25rem 0 0; font: 400 1rem/1.4 var(--font-sans); overflow-wrap: anywhere; }
+.directList a { color: var(--paper); text-decoration: underline; text-decoration-color: rgba(244, 241, 234, .35); text-underline-offset: 4px; }
+.directList a:hover { text-decoration-color: var(--pen); }
+.directList a:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+
+@media (min-width: 768px) {
+  .slip { padding: 2.5rem 3rem 2.25rem; }
+  .field { grid-template-columns: 6rem minmax(0, 1fr); align-items: baseline; gap: 1rem; }
+}
+@media (min-width: 1024px) {
+  .layout { grid-template-columns: minmax(0, 640px) minmax(0, 1fr); align-items: start; gap: 4rem; }
+  .direct { padding-top: 2.5rem; }
+}

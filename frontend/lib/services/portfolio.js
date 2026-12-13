@@ -1,4 +1,7 @@
 import { createClient } from "../supabase/server.js";
+import { createPublicClient } from "../supabase/public.js";
+import { studioDefaults } from "../../data/studio.js";
+import { studioSchema } from "../validations/settings.js";
 import {
   personalInfo as fallbackPersonalInfo,
   projects as fallbackProjects,
@@ -64,7 +67,7 @@ export async function getPublishedProjects() {
       .eq("status", "published")
       .order("display_order", { ascending: true });
 
-    if (error || !data || data.length === 0) {
+    if (error || !data) {
       return (fallbackProjects || []).map(mapFallbackProject);
     }
 
@@ -182,7 +185,7 @@ export async function getPublicCreativeWorlds() {
         .eq("is_active", true)
         .order("display_order", { ascending: true });
 
-      if (!error && data && data.length > 0) {
+      if (!error && data) {
         return data;
       }
     }
@@ -298,7 +301,7 @@ export async function getPublicCreativeWorks(options = {}) {
  */
 export async function getPublishedExperiences() {
   try {
-    const supabase = await createClient();
+    const supabase = createPublicClient(); // public read, no cookies (keeps pages ISR)
     if (!supabase) return fallbackExperience;
 
     const { data, error } = await supabase
@@ -307,7 +310,7 @@ export async function getPublishedExperiences() {
       .eq("status", "published")
       .order("display_order", { ascending: true });
 
-    if (error || !data || data.length === 0) {
+    if (error || !data) {
       return fallbackExperience;
     }
 
@@ -331,15 +334,15 @@ export async function getPublishedExperiences() {
  */
 export async function getPublishedCapabilities() {
   try {
-    const supabase = await createClient();
+    const supabase = createPublicClient(); // public read, no cookies (keeps pages ISR)
     if (!supabase) return fallbackCapabilities;
 
     const { data, error } = await supabase
       .from("skill_categories")
-      .select("name, index_label, skills(name, status)")
+      .select("name, index_label, skills(name, status, display_order)")
       .order("display_order", { ascending: true });
 
-    if (error || !data || data.length === 0) {
+    if (error || !data) {
       return fallbackCapabilities;
     }
 
@@ -348,6 +351,7 @@ export async function getPublishedCapabilities() {
       index: cat.index_label,
       skills: (cat.skills || [])
         .filter((s) => s.status === "published")
+        .sort((a, b) => a.display_order - b.display_order)
         .map((s) => s.name),
     }));
   } catch (err) {
@@ -360,13 +364,14 @@ export async function getPublishedCapabilities() {
  */
 export async function getPersonalInfo() {
   try {
-    const supabase = await createClient();
+    const supabase = createPublicClient(); // public read, no cookies (keeps pages ISR)
     if (!supabase) return fallbackPersonalInfo;
 
     const { data, error } = await supabase
       .from("site_settings")
       .select("value")
       .eq("key", "personal_info")
+      .eq("is_public", true)
       .maybeSingle();
 
     if (error || !data || !data.value) {
@@ -380,6 +385,25 @@ export async function getPersonalInfo() {
   } catch (err) {
     return fallbackPersonalInfo;
   }
+}
+
+export async function getPublishedEducation() {
+  const fallback = [{ ...fallbackPersonalInfo.education, id: "iiuc" }];
+  const db = await createClient();
+  if (!db) return fallback;
+  const { data, error } = await db.from("education")
+    .select("id, institution, degree, start_year, end_year, department, current_status, description")
+    .eq("status", "published").order("display_order");
+  return error ? fallback : data;
+}
+
+export async function getStudioSettings() {
+  const db = await createClient();
+  if (!db) return studioDefaults;
+  const { data } = await db.from("site_settings").select("value")
+    .eq("key", "landing_studio").eq("is_public", true).maybeSingle();
+  const studio = studioSchema.safeParse({ ...studioDefaults, ...data?.value });
+  return studio.success ? studio.data : studioDefaults;
 }
 
 /**

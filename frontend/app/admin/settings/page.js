@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import StudioSettings from "./StudioSettings";
 import {
   getSiteSettingsAction,
   updateSiteSettingAction,
@@ -418,6 +419,7 @@ export default function AdminSettingsPage() {
           </div>
 
           {/* Working Principles Form */}
+          <StudioSettings initial={settings.landing_studio?.value} />
           <form onSubmit={handleSavePrinciples} className="p-6 md:p-8 rounded-2xl border border-white/10 bg-surface-100/40 backdrop-blur-xl flex flex-col gap-5">
             <div className="flex items-center gap-2.5 pb-4 border-b border-white/5">
               <BookOpen className="w-4 h-4 text-lavender" />

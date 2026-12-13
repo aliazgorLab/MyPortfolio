@@ -1,6 +1,6 @@
 "use server";
 
-import { siteSettingSchema } from "@/lib/validations/settings";
+import { siteSettingSchema, studioSchema } from "@/lib/validations/settings";
 import { requireAdmin, successResponse, errorResponse } from "./helpers";
 import { revalidatePath } from "next/cache";
 
@@ -23,6 +23,7 @@ export async function updateSiteSettingAction(payload) {
   try {
     const { supabase } = await requireAdmin();
     const validated = siteSettingSchema.parse(payload);
+    if (validated.key === "landing_studio") validated.value = studioSchema.parse(validated.value);
 
     const { data, error } = await supabase
       .from("site_settings")
